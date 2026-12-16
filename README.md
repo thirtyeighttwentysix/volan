@@ -21,7 +21,7 @@
 ## Try Volan
 
 You need JDK 17 or newer and a checkout of this repository. The example uses embedded H2 and
-Volan 1.0.0 from Maven Central. These commands generate the client, run the tests and start the
+Volan 1.0.1 from Maven Central. These commands generate the client, run the tests and start the
 app. From the repository root on macOS or Linux, use the shell wrapper.
 
 ```bash
@@ -86,11 +86,11 @@ JDBC binds the new ID and a limit of one row. The function returns the saved `Us
 
 Use the Gradle or Maven plugin to generate the client during the build. In a Java project, enable
 `javaFriendly` in the schema and compile the generated Kotlin sources with the Kotlin compiler.
-See the [Gradle and Maven setup for Volan 1.0.0](docs/build-plugins.md).
+See the [Gradle and Maven setup for Volan 1.0.1](docs/build-plugins.md).
 
 <a name="supported-databases"></a>
 
-Volan 1.0.0 supports PostgreSQL, SQLite, H2, MySQL and MariaDB. The matrix lists the types,
+Volan 1.0.1 supports PostgreSQL, SQLite, H2, MySQL and MariaDB. The matrix lists the types,
 query features and migration behavior for each provider. [Check database support](docs/dialects.md).
 
 <a name="migrations"></a>
@@ -107,7 +107,7 @@ your user `PATH`. [Install the CLI / Установка CLI](docs/cli-installati
 
 ## Measured performance
 
-The 14 November 2026 PostgreSQL benchmark measures the optimization on `main` after 1.0.0.
+The 14 November 2026 PostgreSQL benchmark measures the optimization included in 1.0.1.
 With four concurrent readers fetching 100 rows each, Volan averaged **1.80 ms per operation**,
 down from 2.58 ms before the change on the same machine. JDBC was next at 2.22 ms.
 

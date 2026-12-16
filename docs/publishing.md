@@ -1,11 +1,10 @@
 # Publishing Volan
 
-The current release is **1.0.0**, under `io.github.thirtyeighttwentysix`.
-The [signed upload](https://github.com/thirtyeighttwentysix/volan/actions/runs/37342709878) verified
-staging and submitted the release. The [publication verification](https://github.com/thirtyeighttwentysix/volan/actions/runs/37348445496)
-verified seventeen Maven artifacts, five database consumers, Gradle/Maven plugins and four example
-projects from actual Central downloads before creating the
-[GitHub release](https://github.com/thirtyeighttwentysix/volan/releases/tag/v1.0.0).
+The current release is **1.0.1**, under `io.github.thirtyeighttwentysix`.
+The [release workflow](https://github.com/thirtyeighttwentysix/volan/actions/runs/49725601468)
+verified seventeen signed artifacts, five database consumers, the Gradle and Maven plugins and
+four example projects using Maven Central downloads. The [GitHub release](https://github.com/thirtyeighttwentysix/volan/releases/tag/v1.0.1)
+includes both CLI archives, installers and checksums.
 Alpha.1 and alpha.2 remain available separately.
 
 ## Published artifacts
@@ -27,7 +26,7 @@ For an independent CLI preview, set `scripts/cli-release.txt` to `cli-v<version>
 then run the **CLI release** workflow with that version. It tests installers on Windows, Linux and
 macOS, builds and tests the CLI, checks the real packaged launcher, and creates a GitHub release
 with both archives, installers and `SHA256SUMS`. It does not publish to Maven Central.
-The current installer channel is `v1.0.0`; the initial preview remains available separately.
+The current installer channel is `v1.0.1`; the initial preview remains available separately.
 
 Library tag releases also attach CLI archives. To move the installer channel to a library
 release, set `scripts/cli-release.txt` to its `v<version>` tag after the archives are published.
@@ -61,13 +60,13 @@ and [Gradle publishing plugin documentation](https://vanniktech.github.io/gradle
 
 Run the **Release** workflow manually on `main`. A branch run performs the full build, ABI and
 migration coverage checks, stages unsigned artifacts and runs an independent PostgreSQL consumer.
-From alpha.2, the consumer also checks SQLite; from 1.0.0 it also checks H2, MySQL and MariaDB. For a development SNAPSHOT, rehearsal removes the
+From alpha.2, the consumer also checks SQLite; from 1.0.1 it also checks H2, MySQL and MariaDB. For a development SNAPSHOT, rehearsal removes the
 `-SNAPSHOT` suffix only in staged artifacts; it never uploads them.
 It also builds independent Gradle and Maven projects through the staged plugins, including ordinary
 compilation, CRUD, incremental regeneration and deleted-model source cleanup.
 It does not need release secrets and does not upload to Central.
 
-The optional `candidate_version` input rehearses a specific version, such as `1.0.0-rc.1`,
+The optional `candidate_version` input rehearses a specific version, such as `1.0.1-rc.1`,
 without changing `gradle.properties`. It is accepted only for branch runs; tags must match the
 declared project version. A successful branch run uploads `candidate-repository-<version>`
 with the complete unsigned Maven repository for 14 days. This is a downloadable CI artifact,
@@ -79,11 +78,11 @@ as independent projects. Library tag releases repeat these examples using Centra
 For a local rehearsal (Docker required):
 
 ```shell
-./gradlew publishAllPublicationsToReleaseTestRepository -Pversion=1.0.0 -PvolanUnsignedLocalPublication --no-configuration-cache
-python scripts/verify-release.py --version 1.0.0
-./gradlew -p release-smoke clean test "-PvolanVersion=1.0.0" "-PvolanRepository=/absolute/path/to/volan/build/release-repository"
-python scripts/verify-plugins.py --version 1.0.0 --repository build/release-repository
-python scripts/verify-examples.py --version 1.0.0 --repository build/release-repository
+./gradlew publishAllPublicationsToReleaseTestRepository -Pversion=1.0.1 -PvolanUnsignedLocalPublication --no-configuration-cache
+python scripts/verify-release.py --version 1.0.1
+./gradlew -p release-smoke clean test "-PvolanVersion=1.0.1" "-PvolanRepository=/absolute/path/to/volan/build/release-repository"
+python scripts/verify-plugins.py --version 1.0.1 --repository build/release-repository
+python scripts/verify-examples.py --version 1.0.1 --repository build/release-repository
 ```
 
 `volanUnsignedLocalPublication` also disables registration of the Central publishing tasks.
@@ -94,7 +93,7 @@ plugin; verification then adds `--public-key docs/release-signing-key.asc`.
 
 1. Set `version` in `gradle.properties`, add `docs/releases/<version>.md` and a dated entry in `CHANGELOG.md`.
 2. Commit and push. Wait for both CI and the manual Release rehearsal to succeed.
-3. Push an annotated tag matching the version, for example `v1.0.0`.
+3. Push an annotated tag matching the version, for example `v1.0.1`.
 
 A tag starts the signed release workflow. It builds and tests, validates all staged artifacts and
 signatures, and runs the independent consumer before calling `publishAndReleaseToMavenCentral`.
@@ -109,7 +108,7 @@ cannot use the rehearsal version override.
 Central release versions are immutable. If a run fails **after upload**, inspect the deployment in
 Central Portal and artifact URLs before retrying: a published version cannot be overwritten.
 If Central is still publishing or the upload succeeded but a later step failed, run the Release
-workflow on `main` with `published_tag=v1.0.0` (use the affected tag) and leave `candidate_version`
+workflow on `main` with `published_tag=v1.0.1` (use the affected tag) and leave `candidate_version`
 empty. This checks out that tag, skips staging and upload, waits for public artifacts, verifies
 signatures and all consumers, and creates the GitHub release with tested CLI assets. It also
 accepts an existing GitHub release when all five CLI assets are present. Never rerun the original

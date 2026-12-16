@@ -6,7 +6,7 @@ A Spring-owned client bean and constructor-injected service. This is a console a
 
 Requires JDK 17+ and the Gradle wrapper from this checkout. The example is a separate Gradle build:
 it resolves Volan artifacts through the published plugin, without project dependencies or a generator program.
-It resolves Volan 1.0.0 from Maven Central. From the repository root:
+It resolves Volan 1.0.1 from Maven Central. From the repository root:
 
 ```shell
 ./gradlew -p examples/spring-boot test run
