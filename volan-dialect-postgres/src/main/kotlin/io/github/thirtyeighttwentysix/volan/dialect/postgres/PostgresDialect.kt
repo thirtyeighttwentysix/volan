@@ -7,7 +7,11 @@ import io.github.thirtyeighttwentysix.volan.dialect.DialectCapabilities
 import io.github.thirtyeighttwentysix.volan.dialect.IndexDefinition
 import io.github.thirtyeighttwentysix.volan.dialect.SqlRenderer
 import io.github.thirtyeighttwentysix.volan.dialect.SqlType
+import org.postgresql.jdbc.PgArray
+import org.postgresql.util.PGbytea
 import org.postgresql.util.PGobject
+import java.sql.Timestamp
+import java.time.Instant
 
 /**
  * PostgreSQL.
@@ -36,13 +40,37 @@ public object PostgresDialect : DdlRenderer(
     override val generatedUuid: String get() = "gen_random_uuid()"
     override val textParameterType: Int get() = java.sql.Types.OTHER
 
-    /** JSON must be bound as its native type, rather than as a VARCHAR. */
+    /** Bind JSON as jsonb and let the target column determine the type of array parameters. */
     override fun jdbcValue(value: Any?): Any? = when (value) {
         is Json -> PGobject().apply {
             type = "jsonb"
             this.value = value.raw
         }
+        is List<*> -> arrayParameter(value)
         else -> value
+    }
+
+    // JdbcExecutor binds strings with Types.OTHER. PostgreSQL can therefore infer the element
+    // type even for an empty list. The entire array remains a single prepared parameter.
+    private fun arrayParameter(elements: List<*>): String = buildString {
+        append('{')
+        elements.forEachIndexed { index, element ->
+            if (index > 0) append(',')
+            if (element == null) {
+                append("NULL")
+            } else {
+                PgArray.escapeArrayElement(this, elementText(element))
+            }
+        }
+        append('}')
+    }
+
+    private fun elementText(element: Any): String = when (element) {
+        is Json -> element.raw
+        is ByteArray -> PGbytea.toPGString(element)
+        is Instant -> Timestamp.from(element).toString()
+        is Enum<*> -> element.name
+        else -> element.toString()
     }
 
     override fun typeName(type: SqlType): String = when (type) {

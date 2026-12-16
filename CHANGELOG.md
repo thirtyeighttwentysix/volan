@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- PostgreSQL inserts and updates now accept scalar lists, including empty arrays and strings
+  containing quotes, commas or backslashes ([#57](https://github.com/thirtyeighttwentysix/volan/issues/57)).
 - The generated Kotlin client escapes keyword names such as `when` in entity construction,
   reads and writes. Java callers keep access through the generated getters, setters and builders.
 - Schema validation reports `E0236` at a generated scalar or enum field named `count`. Rename the

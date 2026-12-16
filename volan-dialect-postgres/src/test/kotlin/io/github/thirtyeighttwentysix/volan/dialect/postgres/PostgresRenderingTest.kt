@@ -30,6 +30,13 @@ class PostgresRenderingTest {
     private fun parameter(value: Any?) = SqlExpression.Parameter(value)
 
     @Test
+    fun `array parameters distinguish nulls from quoted text and escape delimiters`() {
+        PostgresDialect.jdbcValue(emptyList<String>()) shouldBe "{}"
+        val values = listOf(null, "NULL", "", "a,b", "a\"b\\c")
+        PostgresDialect.jdbcValue(values) shouldBe """{NULL,"NULL","","a,b","a\"b\\c"}"""
+    }
+
+    @Test
     fun `a select with no items reads every column`() {
         val statement = PostgresDialect.render(SqlSelect(table = "users"))
         statement.sql shouldBe """SELECT * FROM "users""""
