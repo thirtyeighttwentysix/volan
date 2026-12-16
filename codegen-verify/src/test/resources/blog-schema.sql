@@ -4,6 +4,12 @@
 -- integration tests state them so that what the client writes is checked against a real database
 -- rather than against an assumption.
 
+create table api_keys (
+    id uuid primary key,
+    scopes text[] not null,
+    owners uuid[] not null
+);
+
 create table users (
     id          serial primary key,
     email       varchar(320) not null unique,

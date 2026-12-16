@@ -18,6 +18,14 @@ enum Role {
   @@map("user_role")
 }
 
+model ApiKey {
+  id     Uuid @id
+  scopes String[]
+  owners Uuid[]
+
+  @@map("api_keys")
+}
+
 /// Someone who can sign in.
 model User {
   id        Int      @id @default(autoincrement())

@@ -26,6 +26,7 @@ import org.testcontainers.postgresql.PostgreSQLContainer
 import org.testcontainers.utility.DockerImageName
 import java.sql.DriverManager
 import java.time.Instant
+import java.util.UUID
 import javax.sql.DataSource
 
 /**
@@ -79,6 +80,31 @@ class PostgresIntegrationTest {
         email = "alice@acme.com"
         name = "Alice"
         role = Role.ADMIN
+    }
+
+    @Test
+    fun `scalar arrays round trip through create and update including empty arrays`() {
+        val key = UUID.randomUUID()
+        val permissions = listOf("merchant:read", "payments:write", "a,b", "{}", "NULL", "", "a\"b\\c")
+        val users = listOf(UUID.randomUUID(), UUID.randomUUID())
+        val created = client.apiKey.create {
+            id = key
+            scopes = permissions
+            owners = emptyList()
+        }
+        created.scopes shouldBe permissions
+        created.owners.shouldBeEmpty()
+
+        client.apiKey.update {
+            where { id eq key }
+            data {
+                scopes = emptyList()
+                owners = users
+            }
+        }
+        val stored = client.apiKey.findFirstOrThrow { where { id eq key } }
+        stored.scopes.shouldBeEmpty()
+        stored.owners shouldBe users
     }
 
     @Test
