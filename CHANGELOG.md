@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-16
+
 ### Performance
 
 - Transactions using the connection's default isolation avoid two PostgreSQL round trips. Explicit
@@ -246,6 +248,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Diagnostic codes are now an interface with one enum per layer (`SyntaxCode`, `SemanticCode`) instead
   of a single enum, so no module has to enumerate the failures of a module above it.
 
-[Unreleased]: https://github.com/thirtyeighttwentysix/volan/compare/v0.1.0-alpha.2...HEAD
+[Unreleased]: https://github.com/thirtyeighttwentysix/volan/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/thirtyeighttwentysix/volan/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/thirtyeighttwentysix/volan/compare/v0.1.0-alpha.2...v1.0.0
 [0.1.0-alpha.2]: https://github.com/thirtyeighttwentysix/volan/compare/v0.1.0-alpha.1...v0.1.0-alpha.2
 [0.1.0-alpha.1]: https://github.com/thirtyeighttwentysix/volan/releases/tag/v0.1.0-alpha.1
